@@ -652,6 +652,7 @@ export module [
         ;; description: « build and dispatch a CLI from the given declarations
         ;; options: [
         ;;     with: :block « global options (row grammar)
+        ;;     template: :literal « help template: 'default, 'plain, or the name of any :xxxTemplate in scope
         ;; ]
         withBlock: (attr 'with) ?? []
         globalSpec: \parseOptionSpec withBlock
