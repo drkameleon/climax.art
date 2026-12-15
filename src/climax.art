@@ -220,7 +220,7 @@ export module [
                 :word [
                     unless null? cur -> 
                         specs\[cur\name]: cur
-                    cur: to :option @[to :string tok]!
+                    cur: to :option [to :string tok]!
                     sawType: cur\pred?
                 ]
                 :literal [
