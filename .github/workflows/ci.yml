@@ -53,6 +53,9 @@ jobs:
             os: ${{ matrix.os }}
 
       - name: Run unit tests
+        env:
+          # (the tests read our output: no terminal - & so, no colors)
+          FORCE_COLOR: 1
         run: |
           cd $GITHUB_WORKSPACE
           arturo -v
