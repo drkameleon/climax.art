@@ -1,5 +1,8 @@
 ;===============================================
 ; End-to-end CLI tests
+;
+; (with FORCE_COLOR=1: we read the output of each
+; one - & without a terminal, there are no colors)
 ;===============================================
 
 import'unitt!
