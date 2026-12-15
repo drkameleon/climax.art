@@ -220,7 +220,7 @@ export module [
                 :word [
                     unless null? cur -> 
                         specs\[cur\name]: cur
-                    cur: to :option @[to :string tok]!
+                    cur: to :option [to :string tok]!
                     sawType: cur\pred?
                 ]
                 :literal [
@@ -659,13 +659,13 @@ export module [
 
         command: function [desc :string  args :block  body :block][
             optSpec: \parseOptionSpec ((attr 'with) ?? [])
-            to :command @[desc args optSpec body]!
+            to :command [desc args optSpec body]!
         ]
 
         group: function [desc :string  decls :block][
             optSpec: \parseOptionSpec ((attr 'with) ?? [])
             subs:    \harvestCommands decls
-            cmd: to :command @[desc [] optSpec []]!
+            cmd: to :command [desc [] optSpec []]!
             cmd\subs: subs
             cmd
         ]
@@ -674,7 +674,7 @@ export module [
 
         vals:  \collectValueOpts    globalSpec commands
         preds: \collectPredAliases  globalSpec commands
-        parsed: to :cli .valueOpts: vals .predicateAliases: preds @[keys commands]!
+        parsed: to :cli .valueOpts: vals .predicateAliases: preds [keys commands]!
 
         if parsed\version? [
             print script\version ?? "?"
