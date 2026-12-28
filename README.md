@@ -104,7 +104,7 @@ Climax accepts the conventions you'd expect from any POSIX-style CLI:
 | equals | `--port=8080`, `-p=8080` |
 | bundled bools | `-xvf` ≡ `-x -v -f` (when every char is a registered single-char predicate alias) |
 
-Unknown flags and extra positionals are rejected before dispatch, so typos like `--time` (for `--times`) error out instead of silently doing nothing. Anything after `--` escapes into `rest` unchanged.
+Unknown flags and extra positionals are rejected before dispatch, so typos like `--time` (for `--times`) error out (with exit code `1`) instead of silently doing nothing. Anything after `--` escapes into `rest` unchanged.
 
 #### Nested subcommands
 
