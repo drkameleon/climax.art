@@ -42,6 +42,11 @@ runCustom: function [argLine :string][
     return strip execute cmd
 ]
 
+exitCode: function [argLine :string][
+    cmd: ~{|sys\binary| "|fixture|" |argLine|}
+    return get execute.code cmd 'code
+]
+
 esc: to :string to :char 27
 
 ;---------------------------
@@ -412,6 +417,25 @@ suite "strict validation" [
         ls: split.lines out
         assert -> contains? ls\1 "--bogus"
         assert -> contains? ls\1 "--whatever"
+    ]
+]
+
+suite "exit codes" [
+
+    test "success: 0" [
+        assert -> 0 = exitCode "hello rick"
+        assert -> 0 = exitCode ""
+        assert -> 0 = exitCode "--help"
+        assert -> 0 = exitCode "hello --help"
+        assert -> 0 = exitCode "--version"
+    ]
+
+    test "errors: 1" [
+        assert -> 1 = exitCode "totally-unknown"
+        assert -> 1 = exitCode "remote nope"
+        assert -> 1 = exitCode "hello --bogus rick"
+        assert -> 1 = exitCode "hello rick extra"
+        assert -> 1 = exitCode "add 1"
     ]
 ]
 

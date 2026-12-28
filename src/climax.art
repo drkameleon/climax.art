@@ -340,6 +340,10 @@ export module [
         cmd\run opts rest names values
     ]
 
+    ; (we've already said what's wrong: `exit` would be
+    ; a success, though - no matter what)
+    fail: function [][ panic.unstyled "" ]
+
     displayLabel: function [pathSoFar :block][
         appName: script\name ?? "app"
 
@@ -447,7 +451,7 @@ export module [
                 tpl: \pickTemplate!
                 tpl\renderUnknownSubcommand (\displayLabel pathSoFar) nextName
                 \renderGroupHelp pathSoFar cmd nextGlobals
-                return ø
+                \fail
             ]
 
             if parsed\helpFor? [
@@ -477,7 +481,7 @@ export module [
         unless empty? unknown [
             tpl: \pickTemplate!
             tpl\renderUnknownOption (\displayLabel pathSoFar) unknown
-            return ø
+            \fail
         ]
 
         names: \extractArgNames cmd\args
@@ -486,7 +490,7 @@ export module [
         if (size params) > size names [
             tpl: \pickTemplate!
             tpl\renderTooManyArgs (\displayLabel pathSoFar) (size params) (size names)
-            return ø
+            \fail
         ]
 
         missing: []
@@ -500,7 +504,7 @@ export module [
         unless empty? missing [
             tpl: \pickTemplate!
             tpl\renderMissingRequired (\displayLabel pathSoFar) missing
-            return ø
+            \fail
         ]
 
         \dispatchLeaf cmd params parsed\rest parsed\globals parsed\options globalSpec
@@ -692,6 +696,7 @@ export module [
             (hasDefault?) ? -> \dispatchNested commands\default [] parsed\params parsed globalSpec
                             -> \renderHelp globalSpec commands
 
+            unless or? [hasDefault?][empty? parsed\params] -> \fail
             return ø
         ]
 
@@ -702,6 +707,7 @@ export module [
                 tpl: \pickTemplate!
                 tpl\renderUnknownCommand cmdName
                 \renderHelp globalSpec commands
+                \fail
             ]
             return ø
         ]

@@ -2,7 +2,7 @@ name: "Build & Test"
 on:
   push:
     branches:
-      - '**'
+      - main
     tags-ignore:
       - '**'
   pull_request:
@@ -16,7 +16,7 @@ jobs:
   build:
     runs-on: ${{ 
         (matrix.os == 'linux')   && 'ubuntu-latest' ||
-        (matrix.os == 'macos')   && 'macos-latest' ||
+        (matrix.os == 'macos')   && 'macos-15-intel' ||
         (matrix.os == 'windows') && 'windows-latest' || 
                                     'ubuntu-latest'  }}
                                                             
